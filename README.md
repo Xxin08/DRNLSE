@@ -3,8 +3,7 @@
 Official code for **DRNLSE: A Dilated Residual Network With Learnable Structure
 Enhancement for Optical-SAR Image Matching**.
 
-This release contains the paper configuration only. Ablation branches and
-experiment scripts are omitted.
+This release contains the paper configuration only. 
 
 ## Method
 
@@ -32,8 +31,7 @@ DRNLSE_release/
 │   ├── train.py
 │   └── test.py
 ├── utils/
-│   ├── fft_utils.py
-│   └── visualizer.py
+│   └── fft_utils.py
 ├── README.md
 └── requirements.txt
 ```
