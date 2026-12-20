@@ -1,0 +1,48 @@
+# DRNLSE paper configuration - OSDataset transfer evaluation.
+# Use SOMA-1M weights with --mode test; no fine-tuning.
+
+model:
+  in_channels: 1
+  feature_channels: 8
+
+training:
+  batch_size: 8
+  input_size: 256
+  max_epochs: 60
+  avg_l2_ramp_epochs: 10
+  random_offset: 32
+
+optimizer:
+  lr: 0.001
+  weight_decay: 0.001
+
+scheduler:
+  eta_min: 0.0001
+
+matching:
+  search_rad: 32
+  extent_pos: 1
+  crop_margin: 0
+
+loss:
+  gamma: 32.0
+  margin: 0.25
+  pos_extent: 3
+  avg_l2_weight: 5.0
+  soft_argmax_beta: 32.0
+  avg_l2_clamp: 5.0
+
+dataset:
+  name: OS_Dataset_2.0
+  root_dir: ./data/OSdataset_256
+  # code_dir: ./datasets
+
+augmentation:
+  geometric_flip: true
+  optical_brightness_contrast: true
+  optical_erase: true
+  sar_speckle: true
+  sar_intensity_scale: true
+
+device:
+  gpu: 0
